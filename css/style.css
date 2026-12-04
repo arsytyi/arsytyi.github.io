@@ -312,7 +312,7 @@ code { background: rgba(99,102,241,.1); padding: 2px 8px; border-radius: 4px; fo
   font-family: 'Space Grotesk', sans-serif;
   font-size: 1.15rem; font-weight: 700; margin-bottom: 8px;
 }
-.skill-card__desc { font-size: .88rem; color: var(--c-text-muted); margin-bottom: 20px; line-height: 1.6; }
+.skill-card__desc { font-size: .88rem; color: var(--c-text-muted); margin-bottom: 0; line-height: 1.6; }
 .skill-card__bar {
   height: 6px; background: var(--c-border); border-radius: 3px; overflow: hidden;
 }
@@ -380,6 +380,10 @@ code { background: rgba(99,102,241,.1); padding: 2px 8px; border-radius: 4px; fo
   font-size: 1.15rem; font-weight: 700; margin-bottom: 4px;
 }
 .timeline__company { color: var(--c-text-muted); font-size: .9rem; margin-bottom: 16px; }
+.timeline__desc {
+  font-size: .88rem; color: var(--c-text-muted); margin-bottom: 10px; line-height: 1.6;
+}
+.timeline__desc:last-child { margin-bottom: 0; }
 .timeline__list li {
   position: relative; padding-left: 20px; font-size: .88rem;
   color: var(--c-text-muted); margin-bottom: 8px; line-height: 1.6;
@@ -428,6 +432,7 @@ code { background: rgba(99,102,241,.1); padding: 2px 8px; border-radius: 4px; fo
 }
 .project-card:hover .project-card__overlay { opacity: 1; }
 .project-card:hover .project-card__hero-content { opacity: 0; }
+.project-card--no-overlay:hover .project-card__hero-content { opacity: 1; }
 .project-card__btn {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 12px 24px; border-radius: 50px;

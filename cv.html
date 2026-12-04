@@ -115,15 +115,8 @@
       font-size: .85rem; font-weight: 700; color: var(--c-text);
       margin-bottom: 8px;
     }
-    .cv-skill-group ul { padding-left: 0; }
-    .cv-skill-group li {
-      position: relative; padding-left: 16px; font-size: .85rem;
-      color: var(--c-text-muted); margin-bottom: 4px;
-    }
-    .cv-skill-group li::before {
-      content: ''; position: absolute; left: 0; top: 10px;
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--c-primary-light);
+    .cv-skill-group p {
+      font-size: .85rem; color: var(--c-text-muted); line-height: 1.65;
     }
 
     /* Experience */
@@ -137,16 +130,10 @@
       white-space: nowrap;
     }
     .cv-exp__company { font-size: .85rem; color: var(--c-text-muted); margin-bottom: 8px; }
-    .cv-exp__list { padding-left: 0; }
-    .cv-exp__list li {
-      position: relative; padding-left: 16px; font-size: .85rem;
-      color: var(--c-text-muted); margin-bottom: 4px;
+    .cv-exp__desc {
+      font-size: .85rem; color: var(--c-text-muted); line-height: 1.65; margin-bottom: 8px;
     }
-    .cv-exp__list li::before {
-      content: ''; position: absolute; left: 0; top: 10px;
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--c-primary-light);
-    }
+    .cv-exp__desc:last-child { margin-bottom: 0; }
 
     /* Projects */
     .cv-project { margin-bottom: 20px; }
@@ -190,24 +177,25 @@
       .cv-actions { display: none; }
       .cv-page { margin: 0; padding: 0; max-width: 100%; }
       .cv-paper { box-shadow: none; border-radius: 0; background: #fff; }
-      .cv-header { padding: 24px 32px !important; }
-      .cv-body { padding: 20px 32px; }
+      .cv-header { padding: 20px 28px !important; }
+      .cv-body { padding: 18px 28px; }
       
       /* Fix layout breaking */
-      .cv-section { break-inside: auto; margin-bottom: 24px; }
-      .cv-section__title { break-after: avoid; margin-bottom: 12px; }
+      .cv-section { break-inside: auto; margin-bottom: 18px; }
+      .cv-section__title { break-after: avoid; margin-bottom: 10px; padding-bottom: 6px; }
       
       /* Keep items intact */
-      .cv-exp, .cv-project, .cv-skill-group, .cv-edu { break-inside: avoid; margin-bottom: 16px; }
+      .cv-exp, .cv-project, .cv-skill-group { break-inside: avoid; margin-bottom: 12px; }
+      .cv-edu { break-inside: avoid; margin-bottom: 9px; }
       
       /* Optimize spacing and font for print */
-      html { font-size: 14px; }
-      .cv-about, .cv-exp__list, .cv-project__desc { font-size: 0.9rem; line-height: 1.5; }
-      .cv-project__name { font-size: 0.95rem; }
-      .cv-exp__role { font-size: 0.95rem; }
+      html { font-size: 13px; }
+      .cv-about, .cv-exp__desc, .cv-skill-group p, .cv-project__desc { font-size: 0.88rem; line-height: 1.45; }
+      .cv-project__name { font-size: 0.92rem; }
+      .cv-exp__role { font-size: 0.92rem; }
       
       /* Fix empty spaces */
-      .cv-project:last-child, .cv-exp:last-child { margin-bottom: 0; }
+      .cv-project:last-child, .cv-exp:last-child, .cv-edu:last-child { margin-bottom: 0; }
     }
 
     @media (max-width: 640px) {
@@ -274,6 +262,7 @@
         <section class="cv-section">
           <h2 class="cv-section__title">Summary</h2>
           <p class="cv-about">I am transitioning into Product Management following a 13+ year career managing projects and operations in the public sector. Driven by a strong interest in how data and strategy shape successful products, I recently completed the intensive Product School 5.0 program by Genesis Academy. Through rigorous coursework and practical projects, I’ve built a solid foundation in unit economics (LTV/CAC), hypothesis validation, and the fundamentals of User Acquisition and analytics (GA4). My goal now is to combine this new product knowledge with my extensive background in resource management and project execution. While my commercial product journey is just beginning, my past leadership experience ensures I understand the importance of delivering results, not just ideas.</p>
+          <p class="cv-about" style="margin-top: 10px;">In 2026, I also moved from theory to shipping working products with AI-assisted development: I built two B2B web applications that are successfully operating in daily workflows (automating operational planning, reporting, and monitoring) and launched Dose, an offline-first Android app for medication and supplement reminders with flexible schedules, intake tracking, and an interaction checker, currently in closed testing.</p>
         </section>
 
         <section class="cv-section">
@@ -281,23 +270,11 @@
           <div class="cv-skills">
             <div class="cv-skill-group">
               <h4>Product Management</h4>
-              <ul>
-                <li>Product Strategy &amp; Go-to-Market</li>
-                <li>Unit Economics &amp; Financial Modeling</li>
-                <li>Customer Development &amp; Market Research</li>
-                <li>A/B Testing &amp; Hypothesis Validation</li>
-                <li>Cross-functional Team Leadership</li>
-              </ul>
+              <p>Product Strategy &amp; Go-to-Market, Unit Economics &amp; Financial Modeling, Customer Development &amp; Market Research, Hypothesis Validation, Cross-functional Team Leadership.</p>
             </div>
             <div class="cv-skill-group">
               <h4>Analytics &amp; Growth</h4>
-              <ul>
-                <li>User Acquisition (Google Ads, Meta Ads)</li>
-                <li>Data Analytics (GA4, Funnel Analysis)</li>
-                <li>Retention &amp; Onboarding Optimization</li>
-                <li>Google Sheets / Excel Data Modeling</li>
-                <li>Generative AI for workflow optimization</li>
-              </ul>
+              <p>User Acquisition (Google Ads, Meta Ads), Data Analytics (GA4, Funnel Analysis), Retention &amp; Onboarding Optimization, Google Sheets / Excel Data Modeling, Generative AI for workflow automation and product building (React, Firebase, Flutter).</p>
             </div>
           </div>
         </section>
@@ -307,16 +284,21 @@
 
           <div class="cv-exp">
             <div class="cv-exp__header">
+              <span class="cv-exp__role">Product Manager (Independent &amp; B2B Projects)</span>
+              <span class="cv-exp__date">2026 &mdash; Present</span>
+            </div>
+            <p class="cv-exp__company">Self-employed</p>
+            <p class="cv-exp__desc">Designed and delivered two B2B web applications (React, Firebase) that are successfully operating in daily workflows, automating operational planning, standardized reporting, plan-vs-fact analytics, and daily monitoring.</p>
+            <p class="cv-exp__desc">Also designed and built Dose, an independent offline-first Android app (Flutter, SQLite) for medication and supplement reminders with flexible schedules, inventory tracking, and an interaction checker. Currently running closed testing to collect early user feedback.</p>
+          </div>
+
+          <div class="cv-exp">
+            <div class="cv-exp__header">
               <span class="cv-exp__role">Product Manager (Product School 5.0)</span>
-              <span class="cv-exp__date">2026</span>
+              <span class="cv-exp__date">Jul &mdash; Sep 2026</span>
             </div>
             <p class="cv-exp__company">Genesis Academy</p>
-            <ul class="cv-exp__list">
-              <li>Graduated from the intensive Genesis Product School 5.0, focusing on building and scaling IT products</li>
-              <li>Conducted market research, competitor analysis, and Customer Development to validate product hypotheses</li>
-              <li>Built financial models and analyzed unit economics (LTV, CAC, ROI, Retention)</li>
-              <li>Developed product strategies, monetization models, and Go-to-Market (GTM) plans</li>
-            </ul>
+            <p class="cv-exp__desc">Graduated from the intensive Genesis Product School 5.0 focused on building and scaling IT products. Conducted market research, competitor analysis, and Customer Development to validate hypotheses, built unit economics financial models (LTV, CAC, ROI, Retention), and developed product monetization and Go-to-Market strategies.</p>
           </div>
 
           <div class="cv-exp">
@@ -325,12 +307,7 @@
               <span class="cv-exp__date">2024 &mdash; 2026</span>
             </div>
             <p class="cv-exp__company">SKELAR, Genesis Academy, Google Skillshop, Self-directed</p>
-            <ul class="cv-exp__list">
-              <li>Completed SKELAR Digital Marketing Internship covering market validation, funnels, Meta Ads, creative evaluation, unit economics, and data-driven scaling</li>
-              <li>Attended Genesis Analytics Week and completed the final test</li>
-              <li>Configured test search and display campaigns in Google Ads with semantic cores, query clustering, and negative keywords</li>
-              <li>Created GA4 standard reports, user journey analysis, key events, and basic conversion tracking</li>
-            </ul>
+            <p class="cv-exp__desc">Completed the SKELAR Digital Marketing Internship (market validation, conversion funnels, Meta Ads, creative evaluation, unit economics) and Genesis Analytics Week. Configured test Search and Display campaigns in Google Ads and worked with GA4 reporting, key events, and conversion tracking.</p>
           </div>
 
           <div class="cv-exp">
@@ -339,13 +316,7 @@
               <span class="cv-exp__date">2011 &mdash; 2024</span>
             </div>
             <p class="cv-exp__company">State Water Agency of Ukraine</p>
-            <ul class="cv-exp__list">
-              <li>Functioned as a lead project and operations manager for regional initiatives, translating strategic goals into actionable results</li>
-              <li>Took full ownership of complex project lifecycles, ensuring strict adherence to deadlines, resources, and KPIs</li>
-              <li>Analyzed large datasets to support executive decision-making and strategic planning</li>
-              <li>Managed project budgets and delivered ROI-focused outcomes to stakeholders</li>
-              <li>Coordinated cross-functional workflows and mitigated execution risks</li>
-            </ul>
+            <p class="cv-exp__desc">Managed regional projects and operational workflows from planning to execution, ensuring strict adherence to schedules, budgets, resources, and KPIs. Analyzed large datasets to support executive decisions, coordinated cross-functional processes, and mitigated execution risks.</p>
           </div>
         </section>
 
@@ -353,8 +324,18 @@
           <h2 class="cv-section__title">Portfolio Projects</h2>
 
           <div class="cv-project">
-            <p class="cv-project__name">Tinder Plans: B2B Monetization &amp; GTM Strategy</p>
-            <p class="cv-project__desc">Developed a comprehensive B2B monetization model and Go-to-Market strategy for Tinder. Designed a seamless online-to-offline UX architecture. Built a financial model with deep unit economics (CPA, COGS), projecting a 90.15% margin, and planned an MVP launch in Los Angeles.</p>
+            <p class="cv-project__name">Dose &mdash; Medication &amp; Supplement Reminder App (Android, Closed Testing)</p>
+            <p class="cv-project__desc">Independent offline-first Android app (Flutter, SQLite) for managing medication and supplement schedules, tracking intake and pill inventory, and checking supplement compatibility. Currently in closed testing.</p>
+          </div>
+
+          <div class="cv-project">
+            <p class="cv-project__name">B2B Operations &amp; Monitoring Web Applications (2 Live Products)</p>
+            <p class="cv-project__desc">Two B2B web applications (React, Firebase) operating in daily workflows for operational planning, standardized PDF reporting, plan-vs-fact analytics, and mobile-friendly monitoring.</p>
+          </div>
+
+          <div class="cv-project">
+            <p class="cv-project__name">Tinder Plans: B2B Monetization &amp; GTM Strategy (Educational Case Study)</p>
+            <p class="cv-project__desc">Educational case study created during Genesis Product School 5.0: B2B monetization concept, unit economics model, and GTM plan for Tinder's non-paying audience.</p>
             <a href="https://drive.google.com/drive/folders/1BuiUh3L8RgxxQqit3bVEgNehsYIAb6ns?usp=sharing" class="cv-project__link" target="_blank">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               View Project Materials
@@ -362,8 +343,8 @@
           </div>
 
           <div class="cv-project">
-            <p class="cv-project__name">DogTrain: Onboarding Optimization &amp; Retention Strategy</p>
-            <p class="cv-project__desc">Developed a data-driven onboarding strategy to resolve a &gt;80% Day 2-3 churn rate. Conducted cohort analysis to identify UX friction points. Formulated product hypotheses using the RICE framework, designing a "Single Micro-Task" UX with dopamine-driven feedback. Defined a comprehensive A/B testing framework to validate a projected 15% retention uplift.</p>
+            <p class="cv-project__name">DogTrain: Onboarding Optimization (Educational Case Study)</p>
+            <p class="cv-project__desc">Educational case study (Genesis Product School 5.0): cohort analysis of early churn, RICE hypothesis prioritization, and simplified MVP onboarding concept.</p>
             <a href="https://docs.google.com/document/d/1ZpGQqV24hrDY_kXipLUHpSczxk1AJChs5PvcPzWPPzA/edit?usp=sharing" class="cv-project__link" target="_blank">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               View Case Study
@@ -371,8 +352,8 @@
           </div>
 
           <div class="cv-project">
-            <p class="cv-project__name">Comparative Analysis of Loyalty Programs</p>
-            <p class="cv-project__desc">Researched and analyzed UX onboarding, retention mechanics, and data-driven personalization across 6 major US loyalty programs. Evaluated subscription vs. points models to generate actionable product insights.</p>
+            <p class="cv-project__name">Comparative Analysis of Loyalty Programs (Educational Case Study)</p>
+            <p class="cv-project__desc">Educational research case comparing UX onboarding, retention mechanics, and loyalty models across 6 US brands.</p>
             <a href="assets/pdfs/loyalty-analysis.pdf" class="cv-project__link" target="_blank">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               View Analysis
@@ -380,8 +361,8 @@
           </div>
 
           <div class="cv-project">
-            <p class="cv-project__name">CoinKeep: Growth &amp; UA Strategy</p>
-            <p class="cv-project__desc">Developed a product growth and User Acquisition strategy. Audited ROAS, identified budget-burning creatives, modeled unit economics showing an under-investment opportunity (5.89x LTV/CAC), and designed a Web2App conversion funnel.</p>
+            <p class="cv-project__name">CoinKeep: Growth &amp; UA Strategy (Internship Case Study)</p>
+            <p class="cv-project__desc">Internship case study (SKELAR): ROAS audit, unit economics analysis, creative angles, and Web2App conversion funnel design.</p>
             <a href="assets/pdfs/ua-manager-presentation.pdf" class="cv-project__link" target="_blank">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               View Presentation
@@ -389,8 +370,8 @@
           </div>
 
           <div class="cv-project">
-            <p class="cv-project__name">TaskFlow: Unit Economics Audit &amp; Pivot Strategy</p>
-            <p class="cv-project__desc">Conducted a full-cycle product analysis for a B2B product. Audited the LTV/CAC ratio, diagnosed a retention crisis, and modeled an Agentic AI pivot strategy with a comprehensive risk assessment and mitigation plan.</p>
+            <p class="cv-project__name">TaskFlow: Unit Economics Audit &amp; Pivot Strategy (Educational Case Study)</p>
+            <p class="cv-project__desc">Educational case study: unit economics audit (LTV/CAC), retention diagnostics, and B2B pivot strategy.</p>
             <a href="assets/pdfs/taskflow-unit-economics.pdf" class="cv-project__link" target="_blank">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               View Presentation
@@ -404,10 +385,19 @@
           <div class="cv-edu">
             <div class="cv-edu__header">
               <span class="cv-edu__name">Genesis Product School 5.0</span>
-              <span class="cv-edu__year">Jul 2026</span>
+              <span class="cv-edu__year">Jul &mdash; Sep 2026</span>
             </div>
-            <p class="cv-edu__org">Genesis Academy — 3 months intensive program</p>
+            <p class="cv-edu__org">Genesis Academy &mdash; 3 months intensive program</p>
             <a href="https://drive.google.com/file/d/164N75AhFyCZ9upruCrlzLyqw2iHC-mTz/view?usp=sharing" class="cv-edu__verify" target="_blank">View certificate &rarr;</a>
+          </div>
+
+          <div class="cv-edu">
+            <div class="cv-edu__header">
+              <span class="cv-edu__name">Prompt Design in Vertex AI Skill Badge</span>
+              <span class="cv-edu__year">Jun 2026</span>
+            </div>
+            <p class="cv-edu__org">Google Cloud / Credly</p>
+            <a href="https://www.credly.com/badges/49bf1f74-d03d-40fd-9a22-03230cef3ff2/linked_in_profile" class="cv-edu__verify" target="_blank">Verify credential &rarr;</a>
           </div>
 
           <div class="cv-edu">
